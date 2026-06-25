@@ -1,7 +1,8 @@
 import constants
+import bcrypt
 
 
-def password_hashing (password ):
+def password_hashing (password):
 
     passwordcheck= str(password)
 
@@ -12,9 +13,10 @@ def password_hashing (password ):
     if len(password)>72 :
         raise ValueError ("password length exceeds alloted amount")
     
-    salt= ""
+    salt= bcrypt.gensalt(rounds=constants.BCRYPT_ROUNDS)
 
-    
+
+
     
 
 
