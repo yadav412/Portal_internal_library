@@ -11,7 +11,7 @@ def password_hashing (password):
     if len(password)>72 :
         raise ValueError ("password length exceeds alloted amount")
     
-    salt= bcrypt.gensalt(rounds=constants.BCRYPT_ROUNDS)
+    salt= bcrypt.gensalt(rounds=constants.cost_factor)
     password_bytes= password.encode('utf-8')
 
     hashed = bcrypt.hashpw(password_bytes, salt)
@@ -19,6 +19,42 @@ def password_hashing (password):
     passcode= hashed.decode('utf-8')
 
     return passcode
+
+def verify_password(user_password, passcode):
+
+    if not isinstance(user_password, str):
+        raise TypeError("password must be a string")
+    if len(user_password) == 0 :
+        raise ValueError ("zero length password")
+    if len(user_password)>72 :
+        raise ValueError ("password length exceeds alloted amount")
+
+    password_bytes = user_password.encode('utf-8')
+    passcode= passcode.encode('utf-8')
+
+
+
+    return bcrypt.checkpw(password_bytes, passcode)
+
+def needs_rehash(passcode):
+
+    current_rounds = int(passcode[4:6])
+
+    if constants.cost_factor==current_rounds:
+        return False 
+    else:
+        return True
+    
+
+
+
+
+    
+
+
+
+
+
 
 
 
