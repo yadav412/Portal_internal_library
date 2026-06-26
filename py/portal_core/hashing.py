@@ -26,13 +26,13 @@ def verify_password(user_password, passcode):
         raise TypeError("password must be a string")
     if len(user_password) == 0 :
         raise ValueError ("zero length password")
+    if len(user_password) < 8:
+        raise ValueError("password must be at least 8 characters")
     if len(user_password)>72 :
         raise ValueError ("password length exceeds alloted amount")
 
     password_bytes = user_password.encode('utf-8')
     passcode= passcode.encode('utf-8')
-
-
 
     return bcrypt.checkpw(password_bytes, passcode)
 
@@ -47,24 +47,3 @@ def needs_rehash(passcode):
         return False 
     else:
         return True
-    
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-    
