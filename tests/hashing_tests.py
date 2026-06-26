@@ -1,7 +1,7 @@
-from portal_core.hashing import hash_password, verify_password, needs_rehash
+from portal_core.hashing import password_hashing, verify_password, needs_rehash
 
 
-hash = hash_password("testpassword")
+hash = password_hashing("testpassword")
 
 verify_password("testpassword", hash)     
 verify_password("wrongpassword", hash)      

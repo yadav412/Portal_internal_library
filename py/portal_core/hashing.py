@@ -1,6 +1,5 @@
-import constants
+from . import constants
 import bcrypt
-
 
 def password_hashing (password):
 
