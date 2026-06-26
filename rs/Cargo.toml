@@ -1,0 +1,46 @@
+[package]
+name = "portal-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Portal Team <team@portal.dev>"]
+description = "Portal core cryptography and security library - Rust implementation"
+repository = "https://github.com/yadav412/Portal_core"
+homepage = "https://github.com/yadav412/Portal_core"
+documentation = "https://github.com/yadav412/Portal_core/tree/main/docs"
+readme = "README.md"
+license = "MIT"
+keywords = ["cryptography", "hashing", "encryption", "security"]
+
+[lib]
+name = "portal_core"
+path = "src/libs.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "portal"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+bcrypt = "0.15"
+sha2 = "0.10"
+hex = "0.4"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[features]
+default = []
+cli = []
+serde-support = ["serde", "serde_json"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+opt-level = 0
