@@ -38,6 +38,9 @@ def verify_password(user_password, passcode):
 
 def needs_rehash(passcode):
 
+    if not isinstance(passcode, str) or not passcode.startswith("$2b$"):
+        raise ValueError("invalid bcrypt hash")
+
     current_rounds = int(passcode[4:6])
 
     if constants.cost_factor==current_rounds:
