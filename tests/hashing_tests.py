@@ -3,11 +3,8 @@ from portal_core.hashing import password_hashing, verify_password, needs_rehash
 testscore= 0
 
 hash = password_hashing("testpassword")
-
 test1 =verify_password("testpassword", hash) 
-
 test2= verify_password("wrongpassword", hash)  
-
 test3= needs_rehash(hash)
 
 if test1== True:
