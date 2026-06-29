@@ -17,3 +17,5 @@ def generate_password(length):
     secret.SystemRandom().shuffle(password) # shuffling this should be rewritten to be more secure than using an existing library
  
     return ''.join(password)
+
+
