@@ -1,7 +1,3 @@
-
-
-
-
 def compress_pdf(file):
 
     return compressed_file
