@@ -1,1 +1,26 @@
+name: CI
 
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  push:
+    branches: [main]
+
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - run: cd py && pip install -e ".[dev]"
+      - run: cd tests && pytest
+
+  test-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cd rs && cargo test
