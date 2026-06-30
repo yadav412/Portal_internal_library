@@ -19,6 +19,6 @@ with open(pdf_path, "rb") as file:
 
 content4=content3
 
-content =compress_docx(content3)
+content3 =compress_docx(content3)
 decompress(content3)
 print(compare(content3,content4))
