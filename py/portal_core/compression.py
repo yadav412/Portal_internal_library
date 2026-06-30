@@ -4,7 +4,7 @@ def compress(file): #bytes -> bytes
     if  not isinstance(file,bytes):
         raise ValueError("file is not in bytes format")
 
-    compressed_file= gzip.compress(file)
+    compressed_file= gzip.compress(file,9)
     return compressed_file
 
 def decompress(file): #bytes -> bytes 
