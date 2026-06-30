@@ -3,7 +3,7 @@ requires = ["setuptools>=65.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "portal-core"
+name = "Portal_internal_library"
 version = "0.1.0"
 description = "Portal core cryptography and security library - Python and Rust implementations"
 readme = "README.md"
@@ -43,13 +43,13 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yadav412/Portal_core"
-Documentation = "https://github.com/yadav412/Portal_core/docs"
-Repository = "https://github.com/yadav412/Portal_core.git"
-"Bug Tracker" = "https://github.com/yadav412/Portal_core/issues"
+Homepage = "https://github.com/yadav412/Portal_internal_library"
+Documentation = "https://github.com/yadav412/Portal_internal_library/docs"
+Repository = "https://github.com/yadav412/Portal_internal_library.git"
+"Bug Tracker" = "https://github.com/yadav412/Portal_internal_library/issues"
 
 [tool.setuptools]
-packages = ["portal_core"]
+packages = ["Portal_internal_library"]
 
 [tool.setuptools.package-dir]
 "" = "."

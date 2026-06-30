@@ -6,7 +6,9 @@ def password_hashing (password):
     if not isinstance(password, str):
         raise TypeError("password must be a string")
     if len(password) == 0 :
-        raise ValueError ("zero length password")
+        raise ValueError ("zero length password")    
+    if len(password) < 8:
+        raise ValueError("password must be at least 8 characters")
     if len(password)>72 :
         raise ValueError ("password length exceeds alloted amount")
     
