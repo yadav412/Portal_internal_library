@@ -4,9 +4,11 @@ version = "0.1.0"
 edition = "2021"
 authors = ["Portal Team <team@portal.dev>"]
 description = "Portal core cryptography and security library - Rust implementation"
-repository = "https://github.com/yadav412/Portal_core"
-homepage = "https://github.com/yadav412/Portal_core"
-documentation = "https://github.com/yadav412/Portal_core/tree/main/docs"
+Homepage = "https://github.com/yadav412/Portal_internal_library"
+Documentation = "https://github.com/yadav412/Portal_internal_library/docs"
+Repository = "https://github.com/yadav412/Portal_internal_library.git"
+"Bug Tracker" = "https://github.com/yadav412/Portal_internal_library/issues"
+
 readme = "README.md"
 license = "MIT"
 keywords = ["cryptography", "hashing", "encryption", "security"]
