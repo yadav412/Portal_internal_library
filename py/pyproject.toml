@@ -49,7 +49,7 @@ Repository = "https://github.com/yadav412/Portal_internal_library.git"
 "Bug Tracker" = "https://github.com/yadav412/Portal_internal_library/issues"
 
 [tool.setuptools]
-packages = ["Portal_internal_library"]
+packages = ["portal_core"]
 
 [tool.setuptools.package-dir]
 "" = "."
